@@ -497,6 +497,7 @@
     /* BOOKING MODAL */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 300;
+      height: 100vh; height: 100dvh;
       display: flex; align-items: center; justify-content: center; padding: 24px;
     }
     .modal-overlay[hidden] { display: none; }
@@ -506,14 +507,21 @@
     }
     .modal-box {
       position: relative; background: var(--paper); width: 100%; max-width: 560px;
-      max-height: 90vh; overflow-y: auto; padding: 44px 44px 36px; border-radius: 16px;
+      max-height: 90vh; max-height: 90dvh; overflow-y: auto; padding: 0 44px 36px; border-radius: 16px;
       box-shadow: 0 30px 80px rgba(95,44,62,0.3); animation: popIn 0.35s ease;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes popIn { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
     .modal-close {
-      position: absolute; top: 18px; right: 20px; background: none; border: none;
-      font-size: 30px; line-height: 1; color: var(--grey); cursor: pointer; transition: color 0.2s;
+      position: sticky; top: 0; z-index: 5; display: flex;
+      align-items: center; justify-content: flex-end;
+      margin: 0 -44px 8px; padding: 0 20px 0 44px; width: calc(100% + 88px);
+      background: var(--paper); border: none; height: 52px;
+      font-size: 30px; line-height: 1; color: var(--grey); cursor: pointer;
+      transition: color 0.2s;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 6px 12px -6px rgba(95,44,62,0.12);
     }
     .modal-close:hover { color: var(--terra); }
     .modal-eyebrow {
@@ -530,11 +538,17 @@
       font-size: 13px; color: var(--matcha-dk); margin-bottom: 26px;
       line-height: 1.6; font-style: italic;
     }
-    .help-box {
-      background: var(--matcha-lt); border-radius: 12px; padding: 16px 20px;
-      font-size: 13px; color: var(--ink); line-height: 1.6; margin-bottom: 28px;
+    .help-line {
+      font-size: 12px; color: var(--grey); line-height: 1.9; margin-bottom: 26px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line);
     }
-    .help-box p { margin-bottom: 12px; }
+    .help-mail { color: var(--ink); font-family: inherit; white-space: nowrap; }
+    .help-copy {
+      background: none; border: none; padding: 0 0 0 4px; cursor: pointer;
+      font-family: inherit; font-size: 12px; color: var(--matcha-dk);
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    .help-copy:hover { color: var(--terra); }
 
     .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field { display: flex; flex-direction: column; margin-bottom: 16px; }
@@ -610,6 +624,13 @@
     .size-tile:hover { border-color: var(--matcha); }
     .size-tile:has(input:checked) { background: var(--matcha-lt); border-color: var(--matcha-dk); }
     .size-tile.is-picked { background: var(--matcha-lt); border-color: var(--matcha-dk); }
+    .size-tile .size-price {
+      display: block; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      font-size: 15px; color: var(--matcha-dk); margin-top: 6px;
+    }
+    .price-hint {
+      font-size: 12px; color: var(--grey); line-height: 1.7; margin: 10px 0 0;
+    }
     .size-badge {
       display: inline-block; margin-top: 8px; font-size: 9px; letter-spacing: 0.1em;
       text-transform: uppercase; padding: 3px 8px; border-radius: 100px;
@@ -639,15 +660,17 @@
       transition: border-color 0.2s;
     }
     .copy-area:hover { border-color: var(--matcha); }
-    .img-preview {
-      display: flex; align-items: center; gap: 14px; background: #fff;
-      border: 1px solid var(--line); border-radius: 10px; padding: 12px;
-    }
-    .img-preview img {
-      width: 84px; height: 84px; object-fit: cover; border-radius: 8px; flex-shrink: 0;
-    }
-    .img-name { font-size: 12px; color: var(--grey); word-break: break-all; }
     .img-hint { font-size: 11px; color: var(--grey); margin-top: 8px; line-height: 1.5; }
+    .attach-note {
+      background: var(--matcha-lt); border: 1px solid var(--matcha);
+      border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
+    }
+    .attach-note strong {
+      display: block; font-size: 15px; color: var(--ink); font-weight: 400; margin-bottom: 6px;
+    }
+    .attach-note span { font-size: 13px; color: var(--grey); line-height: 1.6; }
+    .attach-note-sm { font-size: 13px; color: var(--ink); line-height: 1.6; margin-bottom: 12px; }
+    .attach-note-sm strong { font-weight: 400; color: var(--matcha-dk); }
     .alt-mail {
       border: 1px solid var(--line); border-radius: 12px; margin: 16px 0 4px;
       background: var(--paper); overflow: hidden;
@@ -677,15 +700,6 @@
     }
 
     /* File upload */
-    .file-drop {
-      display: flex; align-items: center; gap: 10px; cursor: pointer;
-      border: 1px dashed var(--matcha-dk); border-radius: 10px; padding: 12px 14px;
-      background: #fff; transition: background 0.2s;
-    }
-    .file-drop:hover { background: var(--cream); }
-    .file-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .file-label { font-size: 13px; color: var(--grey); }
-    .file-label.has-file { color: var(--matcha-dk); }
     .check-field-full { margin-top: 4px; }
     .modal-actions-split { justify-content: space-between; }
     .modal-actions-split .btn-ghost { flex: 0 0 auto; }
@@ -714,7 +728,8 @@
 
 
     @media (max-width: 768px) {
-      .modal-box { padding: 36px 22px 28px; max-height: 92vh; }
+      .modal-box { padding: 0 22px 28px; max-height: 92vh; max-height: 92dvh; }
+      .modal-close { margin: 0 -22px 6px; padding: 0 10px 0 22px; width: calc(100% + 44px); height: 48px; }
       .field-grid { grid-template-columns: 1fr; gap: 0; }
       .modal-actions { flex-direction: column; }
       .size-tiles { grid-template-columns: 1fr; }
@@ -1109,7 +1124,7 @@
         <p class="legal-todo">Hier muss vor dem Live-Gang der konkrete Hosting-Anbieter samt Anschrift eingetragen werden.</p>
 
         <h3>3. Kontaktaufnahme per E-Mail</h3>
-        <p>Über das Anfrageformular werden die von dir eingegebenen Angaben (Vor- und Nachname, Geburtsdatum, Anschrift, E-Mail-Adresse, Angaben zum gewünschten Motiv sowie ein optionales Referenzbild) ausschließlich lokal in deinem Browser zu einem Nachrichtentext zusammengesetzt. Es findet keine Übertragung an einen Server dieser Website und keine Speicherung durch den Betreiber statt. Der Versand erfolgt erst durch dich selbst über dein eigenes E-Mail-Programm.</p>
+        <p>Über das Anfrageformular werden die von dir eingegebenen Angaben (Vor- und Nachname, Geburtsdatum, Anschrift, E-Mail-Adresse sowie Angaben zum gewünschten Motiv) ausschließlich lokal in deinem Browser zu einem Nachrichtentext zusammengesetzt. Es findet keine Übertragung an einen Server dieser Website und keine Speicherung durch den Betreiber statt. Der Versand erfolgt erst durch dich selbst über dein eigenes E-Mail-Programm.</p>
         <p>Die anschließende E-Mail-Kommunikation wird zur Bearbeitung deiner Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) sowie Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 
         <h3>4. Terminbuchung über Cal.com</h3>
@@ -1157,13 +1172,11 @@
         <h2 class="modal-title" id="bookingTitle">Deine Anfrage</h2>
         <p class="modal-note">Unverbindliche Anfrage ohne Verpflichtung.</p>
 
-        <div class="help-box">
-          <p>Unsicher bei Stil, Motiv oder Größe? Schreib Anja einfach direkt.</p>
-          <div class="copy-row">
-            <code class="copy-value">booking@anouitattoo.com</code>
-            <button type="button" class="btn btn-send copy-btn" data-copy="addr">Kopieren</button>
-          </div>
-        </div>
+        <p class="help-line">
+          Unsicher bei Stil, Motiv oder Größe? Schreib direkt an
+          <code class="help-mail">booking@anouitattoo.com</code>
+          <button type="button" class="help-copy" data-copy="addr">kopieren</button>
+        </p>
 
         <form id="bookingForm" novalidate>
           <div class="field-grid">
@@ -1215,21 +1228,25 @@
                 <input type="radio" name="groesse" value="klein" required />
                 <span class="size-name">Klein</span>
                 <span class="size-meta">bis ~5 cm · ca. 1,5 Std</span>
+                <span class="size-price">ab 120–150 €</span>
                 <span class="size-badge badge-direct">direkt buchbar</span>
               </label>
               <label class="size-tile">
                 <input type="radio" name="groesse" value="mittel" />
                 <span class="size-name">Mittel</span>
-                <span class="size-meta">~5–12 cm · ca. 3 Std</span>
+                <span class="size-meta">~5–12 cm</span>
+                <span class="size-price">ca. 180–300 €</span>
                 <span class="size-badge">auf Anfrage</span>
               </label>
               <label class="size-tile">
                 <input type="radio" name="groesse" value="gross" />
                 <span class="size-name">Groß</span>
-                <span class="size-meta">ab ~12 cm · ca. 5 Std</span>
+                <span class="size-meta">ab ~12 cm</span>
+                <span class="size-price">nach Absprache</span>
                 <span class="size-badge">auf Anfrage</span>
               </label>
             </div>
+            <p class="price-hint">Die Preise sind Richtwerte. Was dein Tattoo genau kostet, hängt von Größe, Körperstelle, Detailgrad und Schattierung ab. Den endgültigen Preis bespreche ich vor dem Termin mit dir.</p>
           </div>
 
           <div class="field-grid">
@@ -1251,13 +1268,6 @@
             </label>
           </div>
 
-          <div class="field">
-            <span>Referenzbild <i>*</i></span>
-            <label class="file-drop">
-              <input type="file" name="referenz" accept="image/*" id="refFile" required />
-              <span class="file-label" id="fileLabel">Foto oder Screenshot auswählen</span>
-            </label>
-          </div>
 
           <label class="field">
             <span>Noch etwas, das ich wissen sollte?</span>
@@ -1300,14 +1310,10 @@
           </div>
           <p class="form-note">Kleine Tattoos: ca. 1,5 Stunden eingeplant. Deine Buchung wird anschließend von Anja bestätigt.</p>
 
-          <div class="copy-block" id="calImgBlock" hidden>
-            <span class="copy-label">Referenzbild noch senden</span>
-            <div class="img-preview">
-              <img id="calImgPreview" alt="Dein Referenzbild" />
-              <span class="img-name" id="calImgName"></span>
-            </div>
-            <p class="img-hint">Der Kalender kann keine Bilder mitschicken. Schick dein Referenzbild bitte kurz per E-Mail, mit deinem Namen im Betreff.</p>
-            <div class="copy-row" style="margin-top:10px;">
+          <div class="copy-block">
+            <span class="copy-label">Referenzbild senden</span>
+            <p class="attach-note-sm"><strong>Schick mir bitte noch ein Foto deines Wunschmotivs</strong> per E-Mail, mit deinem Namen im Betreff. Der Kalender kann keine Bilder mitschicken.</p>
+            <div class="copy-row">
               <code class="copy-value">booking@anouitattoo.com</code>
               <button type="button" class="btn btn-send copy-btn" data-copy="addr">Kopieren</button>
             </div>
@@ -1348,13 +1354,9 @@
 
           <a class="btn btn-send mail-primary" id="mailtoLink" href="#">E-Mail-Programm öffnen</a>
 
-          <div class="copy-block" id="imgBlock" hidden>
-            <span class="copy-label">Dein Referenzbild</span>
-            <div class="img-preview">
-              <img id="imgPreview" alt="Dein Referenzbild" />
-              <span class="img-name" id="imgName"></span>
-            </div>
-            <p class="img-hint" id="imgHint">Bitte häng dein Referenzbild in deinem E-Mail-Programm noch an.</p>
+          <div class="attach-note">
+            <strong>Bitte häng ein Foto deines Wunschmotivs an.</strong>
+            <span>Referenzbilder, Skizzen oder Screenshots helfen mir sehr bei der Einschätzung.</span>
           </div>
 
           <details class="alt-mail">
@@ -1374,7 +1376,6 @@
                 <button type="button" class="btn btn-send copy-btn copy-btn-wide" data-copy="text">Text kopieren</button>
               </div>
 
-              <button type="button" class="btn btn-send copy-btn-wide" id="copyImg" hidden>Bild kopieren</button>
             </div>
           </details>
 
@@ -1429,27 +1430,72 @@
       var errorBox = document.getElementById('formError');
       var lastFocus = null;
 
+      // Scroll-Position beim Öffnen einfrieren, beim Schließen exakt zurück
+      var scrollY = 0;
+      function lockScroll() {
+        scrollY = window.scrollY || window.pageYOffset;
+        document.body.style.position = 'fixed';
+        document.body.style.top = '-' + scrollY + 'px';
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        document.body.style.overflow = 'hidden';
+      }
+      function unlockScroll() {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollY);
+      }
+
       function openModal(e) {
         if (e) e.preventDefault();
         lastFocus = document.activeElement;
+        lockScroll();
         modal.hidden = false;
-        document.body.style.overflow = 'hidden';
         if (typeof goStep === 'function') goStep('1');
-        var first = form.querySelector('input');
-        if (first) setTimeout(function () { first.focus(); }, 50);
+        // Auf Mobilgeräten keinen Fokus setzen, sonst springt die Tastatur auf
+        if (window.matchMedia('(min-width: 769px)').matches) {
+          var first = form.querySelector('input');
+          if (first) setTimeout(function () { first.focus(); }, 50);
+        }
+        // Verlaufseintrag, damit die Zurück-Taste das Fenster schließt
+        try { history.pushState({ modal: 'booking', step: '1' }, ''); } catch (err) {}
       }
-      function closeModal() {
+
+      function closeModal(fromHistory) {
         modal.hidden = true;
-        document.body.style.overflow = '';
+        unlockScroll();
         if (errorBox) errorBox.hidden = true;
         if (lastFocus) lastFocus.focus();
+        // Eingaben bleiben absichtlich erhalten (kein form.reset())
+        if (!fromHistory) {
+          try {
+            if (history.state && history.state.modal === 'booking') history.back();
+          } catch (err) {}
+        }
       }
+
+      // Zurück-Taste: erst Schritt 2 -> Schritt 1, dann schließen
+      window.addEventListener('popstate', function () {
+        if (modal.hidden) return;
+        var onStepTwo = !modal.querySelector('[data-step="2"]').hidden;
+        if (onStepTwo) {
+          goStep('1');
+          try { history.pushState({ modal: 'booking', step: '1' }, ''); } catch (err) {}
+        } else {
+          closeModal(true);
+        }
+      });
 
       document.querySelectorAll('[data-open-booking]').forEach(function (el) {
         el.addEventListener('click', openModal);
       });
       document.querySelectorAll('[data-close-booking]').forEach(function (el) {
-        el.addEventListener('click', closeModal);
+        el.addEventListener('click', function () { closeModal(); });
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !modal.hidden) closeModal();
@@ -1466,7 +1512,7 @@
         return el.value ? el.value.trim() : '';
       }
 
-      var SIZE_LABEL = { klein: 'Klein (ca. 1,5 Std)', mittel: 'Mittel (ca. 3 Std)', gross: 'Groß (ca. 5 Std)' };
+      var SIZE_LABEL = { klein: 'Klein (ca. 1,5 Std)', mittel: 'Mittel', gross: 'Groß' };
 
       // 1995-05-05 -> 05.05.1995
       function formatDate(d) {
@@ -1479,8 +1525,7 @@
         var ok = val('vorname') && val('nachname') && val('geburtsdatum') && val('adresse')
                  && val('email') && val('email2') && val('motiv') && val('stelle') && val('groesse')
                  && form.elements['ueber18'].checked && form.elements['datenschutz'].checked
-                 && val('email') === val('email2')
-                 && refFile && refFile.files && refFile.files.length > 0;
+                 && val('email') === val('email2');
         return ok;
       }
 
@@ -1491,9 +1536,6 @@
               && form.elements['ueber18'].checked && form.elements['datenschutz'].checked)) {
           return 'Bitte fülle alle Pflichtfelder (*) aus, wähle eine Größe und bestätige Alter sowie Datenschutz.';
         }
-        if (!(refFile && refFile.files && refFile.files.length > 0)) {
-          return 'Bitte lade ein Referenzbild hoch.';
-        }
         if (val('email') !== val('email2')) {
           return 'Die beiden E-Mail-Adressen stimmen nicht überein.';
         }
@@ -1501,27 +1543,42 @@
       }
 
       function buildMessage() {
-        var lines = [];
-        lines.push('Hallo Anja,');
-        lines.push('');
-        lines.push('ich interessiere mich für ein Tattoo bei dir und würde dir gerne meine Idee schildern:');
-        lines.push('');
-        lines.push('• Name: ' + val('vorname') + ' ' + val('nachname'));
-        lines.push('• Geburtsdatum: ' + formatDate(val('geburtsdatum')));
-        lines.push('• Adresse: ' + val('adresse'));
-        lines.push('• E-Mail: ' + val('email'));
-        lines.push('• Motiv: ' + val('motiv'));
-        lines.push('• Körperstelle: ' + val('stelle'));
-        if (val('groesse')) lines.push('• Größe: ' + (SIZE_LABEL[val('groesse')] || val('groesse')));
-        if (val('stil')) lines.push('• Stilrichtung: ' + val('stil'));
-        if (val('erstes')) lines.push('• Erstes Tattoo: ' + (val('erstes') === 'ja' ? 'ja' : 'nein'));
-        lines.push('');
-        if (val('anmerkung')) { lines.push(val('anmerkung')); lines.push(''); }
-        lines.push('Ich bin über 18 Jahre alt. Ich freue mich, von dir zu hören!');
-        lines.push('');
-        lines.push('Viele Grüße');
-        lines.push(val('vorname') + ' ' + val('nachname'));
-        return lines.join('\n');
+        var name = val('vorname') + ' ' + val('nachname');
+        var L = [];
+        L.push('Guten Tag Anja,');
+        L.push('');
+        L.push('(Bitte hänge jetzt noch ein Beispielbild deines Wunschmotivs an.)');
+        L.push('');
+        L.push('ich möchte gern einen Termin für ein Tattoo anfragen.');
+        L.push('Nachfolgend meine Angaben im Überblick:');
+        L.push('');
+        L.push('ZUM TATTOO');
+        L.push('Motiv: ' + val('motiv'));
+        L.push('Körperstelle: ' + val('stelle'));
+        if (val('groesse')) L.push('Größe: ' + (SIZE_LABEL[val('groesse')] || val('groesse')));
+        if (val('stil')) L.push('Stilrichtung: ' + val('stil'));
+        if (val('erstes')) L.push('Erstes Tattoo: ' + (val('erstes') === 'ja' ? 'ja' : 'nein'));
+        L.push('');
+        L.push('MEINE KONTAKTDATEN');
+        L.push('Name: ' + name);
+        L.push('Geburtsdatum: ' + formatDate(val('geburtsdatum')));
+        L.push('Anschrift: ' + val('adresse'));
+        L.push('E-Mail: ' + val('email'));
+        if (val('anmerkung')) {
+          L.push('');
+          L.push('ANMERKUNG');
+          L.push(val('anmerkung'));
+        }
+        L.push('');
+        L.push('REFERENZBILD');
+        L.push('Ein Foto meines Wunschmotivs habe ich angehängt.');
+        L.push('');
+        L.push('Hiermit bestätige ich, dass ich über 18 Jahre alt bin.');
+        L.push('Über eine Rückmeldung freue ich mich.');
+        L.push('');
+        L.push('Mit freundlichen Grüßen');
+        L.push(name);
+        return L.join('\n');
       }
 
       function showError(box) {
@@ -1531,21 +1588,6 @@
           if (msg) errorBox.textContent = msg;
         }
         if (box) { box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      }
-
-      /* ---- Datei-Auswahl Anzeige ---- */
-      var refFile = document.getElementById('refFile');
-      var fileLabel = document.getElementById('fileLabel');
-      if (refFile && fileLabel) {
-        refFile.addEventListener('change', function () {
-          if (refFile.files && refFile.files.length) {
-            fileLabel.textContent = '✓ ' + refFile.files[0].name;
-            fileLabel.classList.add('has-file');
-          } else {
-            fileLabel.textContent = 'Foto oder Screenshot auswählen';
-            fileLabel.classList.remove('has-file');
-          }
-        });
       }
 
       /* ---- Größen-Kachel Hervorhebung (Fallback ohne :has) ---- */
@@ -1653,66 +1695,62 @@
           var link = document.getElementById(id);
           if (link) link.href = href;
         });
-        showImagePreview();
       }
 
-      // Referenzbild aus Schritt 1 anzeigen
-      function showImagePreview() {
-        var pairs = [
-          ['imgBlock', 'imgPreview', 'imgName'],
-          ['calImgBlock', 'calImgPreview', 'calImgName']
-        ];
-        var has = refFile && refFile.files && refFile.files.length;
-        var f = has ? refFile.files[0] : null;
-        var url = null;
-        if (has) url = URL.createObjectURL(f);
-        pairs.forEach(function (ids) {
-          var block = document.getElementById(ids[0]);
-          var img = document.getElementById(ids[1]);
-          var nameEl = document.getElementById(ids[2]);
-          if (!block || !img) return;
-          if (has) {
-            if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
-            img.dataset.url = url;
-            img.src = url;
-            if (nameEl) nameEl.textContent = f.name;
-            block.hidden = false;
-          } else {
-            block.hidden = true;
-          }
+      // Schritt 2 vorbereiten und anzeigen. openCal=true -> Kalender-Tab öffnen
+      function openStepTwo(openCal) {
+        var isKlein = (val('groesse') === 'klein');
+        calPanel.hidden = !isKlein;
+        mailPanel.hidden = isKlein;
+        fillMailPanel();
+        if (isKlein) {
+          var url = buildCalUrl();
+          var btn = document.getElementById('calOpenBtn');
+          if (btn) btn.href = url;
+          if (openCal) window.open(url, '_blank', 'noopener');
+        }
+        goStep('2');
+      }
+
+      var toCalendar = document.getElementById('toCalendar');
+      if (toCalendar) toCalendar.addEventListener('click', function () {
+        if (!validate()) { showError(); return; }
+        openStepTwo(true);
+      });
+
+      var backToForm = document.getElementById('backToForm');
+      if (backToForm) backToForm.addEventListener('click', function () { goStep('1'); });
+
+      var backToFormMail = document.getElementById('backToFormMail');
+      if (backToFormMail) backToFormMail.addEventListener('click', function () { goStep('1'); });
+
+      // Schritt-Punkte oben sind ebenfalls Navigation (nur rückwärts bzw. zu bereits erreichten Schritten)
+      Object.keys(dots).forEach(function (n) {
+        dots[n].addEventListener('click', function () {
+          if (n === '1') { goStep('1'); return; }
+          // Schritt 2 nur erreichbar, wenn Formular vollständig ist
+          if (!validate()) { goStep('1'); showError(); return; }
+          openStepTwo();
         });
-        var ci = document.getElementById('copyImg');
-        if (ci) ci.hidden = !has;
+      });
+
+      // Anfrage-Panel befüllen (Adresse + fertiger Text + mailto-Link)
+      function fillMailPanel() {
+        var txt = buildMessage();
+        var subject = 'Tattoo-Anfrage von ' + val('vorname') + ' ' + val('nachname');
+        var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject)
+                 + '&body=' + encodeURIComponent(txt);
+        ['mailText', 'altMailText'].forEach(function (id) {
+          var ta = document.getElementById(id);
+          if (ta) ta.value = txt;
+        });
+        ['mailtoLink', 'altMailtoLink'].forEach(function (id) {
+          var link = document.getElementById(id);
+          if (link) link.href = href;
+        });
       }
 
       // Bild in die Zwischenablage kopieren (als PNG, via Canvas)
-      var copyImg = document.getElementById('copyImg');
-      if (copyImg) copyImg.addEventListener('click', function () {
-        var img = document.getElementById('imgPreview');
-        var hint = document.getElementById('imgHint');
-        var fail = function (msg) {
-          if (hint) hint.textContent = msg || 'Kopieren wird von deinem Browser nicht unterstützt. Häng die Datei bitte direkt in deinem E-Mail-Programm an.';
-        };
-        if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) { fail(); return; }
-        try {
-          var src = new Image();
-          src.onload = function () {
-            var cv = document.createElement('canvas');
-            cv.width = src.naturalWidth; cv.height = src.naturalHeight;
-            cv.getContext('2d').drawImage(src, 0, 0);
-            cv.toBlob(function (blob) {
-              if (!blob) { fail(); return; }
-              navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
-                var old = copyImg.textContent;
-                copyImg.textContent = '✓ Kopiert';
-                setTimeout(function () { copyImg.textContent = old; }, 2000);
-              }, function () { fail(); });
-            }, 'image/png');
-          };
-          src.onerror = function () { fail(); };
-          src.src = img.src;
-        } catch (e) { fail(); }
-      });
 
       function copyToClipboard(txt, btn) {
         var done = function () {
@@ -1754,12 +1792,12 @@
             s.hidden = (s.getAttribute('data-legal') !== which);
           });
           legalModal.hidden = false;
-          document.body.style.overflow = 'hidden';
+          lockScroll();
           legalModal.querySelector('.modal-box').scrollTop = 0;
         };
         var hideLegal = function () {
           legalModal.hidden = true;
-          document.body.style.overflow = '';
+          unlockScroll();
         };
         document.querySelectorAll('[data-open-legal]').forEach(function (el) {
           el.addEventListener('click', function (e) {
