@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
   <meta name="theme-color" content="#f7ebe4" />
   <meta name="description" content="Anja, Fineline & Small Tattoos in Hamburg. Resident im Atelier Kunstbrücke. Feine Linien, botanische Motive, filigrane Ornamente. Bookings offen." />
   <meta property="og:title" content="Anja, Fineline Tattoo Hamburg" />
@@ -239,25 +240,25 @@
     }
 
     /* PROCESS */
-    .process { padding: 100px 56px; background: var(--matcha); color: var(--ink); }
-    .process .section-label { color: var(--ink); }
-    .process .section-label::before { background: var(--matcha-dk); }
+    .process { padding: 120px 56px; background: var(--ink); color: var(--paper); }
+    .process .section-label { color: var(--matcha); }
+    .process .section-label::before { background: var(--matcha); }
     .process h2 {
       font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 300;
       font-size: clamp(30px, 3.2vw, 46px); margin: 0 0 56px; max-width: 600px;
     }
-    .process h2 em { font-style: italic; color: var(--matcha-dk); }
+    .process h2 em { font-style: italic; color: var(--matcha); }
     .process-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
     .step-num {
-      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-style: italic;
-      font-size: 30px; color: var(--matcha-dk); margin-bottom: 16px;
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      font-size: 34px; color: var(--matcha); margin-bottom: 16px;
     }
     .step h3 { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 300; font-size: 24px; margin-bottom: 12px; }
-    .step p { font-size: 14px; color: #6b4a5c; line-height: 1.85; }
+    .step p { font-size: 14px; color: #d8c8d2; line-height: 1.85; }
 
     /* BOOKING */
     .booking {
-      padding: 110px 56px; display: grid; grid-template-columns: 1fr 1fr;
+      padding: 130px 56px; display: grid; grid-template-columns: 1fr 1fr;
       gap: 72px; align-items: center;
     }
     .booking-text h2 {
@@ -276,6 +277,28 @@
     .info-value { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 19px; font-weight: 400; text-align: right; }
     .info-value.status { color: var(--matcha-dk); }
     .info-link { text-decoration: none; color: var(--matcha-dk); transition: color 0.2s; }
+    .map-block { margin-top: 22px; }
+    .map-preview {
+      display: block; border-radius: 12px; overflow: hidden; text-decoration: none;
+      border: 1px solid var(--line); transition: border-color 0.25s, transform 0.25s;
+      background: #efe0d8;
+    }
+    .map-preview:hover { border-color: var(--matcha); transform: translateY(-2px); }
+    .map-preview svg { display: block; width: 100%; height: auto; }
+    .map-label {
+      display: block; padding: 11px 14px; font-size: 12px; color: var(--ink);
+      background: var(--paper); line-height: 1.5;
+    }
+    .map-apps {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-top: 12px; font-size: 12px; color: var(--grey);
+    }
+    .map-apps a {
+      color: var(--matcha-dk); text-decoration: none;
+      border: 1px solid var(--matcha); border-radius: 100px; padding: 6px 14px;
+      transition: background 0.25s, color 0.25s;
+    }
+    .map-apps a:hover { background: var(--matcha); color: var(--ink); }
     .info-link:hover { color: var(--terra); }
 
     /* REVIEWS */
@@ -298,7 +321,7 @@
     .reviews-btn { display: inline-flex; align-items: center; gap: 9px; }
 
     /* PRICING */
-    .pricing { padding: 100px 56px; max-width: 1080px; margin: 0 auto; }
+    .pricing { padding: 130px 56px; max-width: 1080px; margin: 0 auto; }
     .pricing-head { text-align: center; margin-bottom: 52px; }
     .pricing-head .section-label { justify-content: center; margin-bottom: 16px; }
     .pricing-head h2 {
@@ -476,7 +499,7 @@
     }
     .float-book.show {
       opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
-      animation: glowPulse 2.6s ease-in-out infinite;
+      animation: glowPulse 2.6s ease-in-out 2;
     }
     .float-book:hover { background: var(--terra); animation: none; }
     .float-dot {
@@ -553,8 +576,8 @@
     .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field { display: flex; flex-direction: column; margin-bottom: 16px; }
     .field > span {
-      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--ink); margin-bottom: 7px;
+      font-size: 12px; letter-spacing: 0.01em; text-transform: none;
+      color: var(--grey); margin-bottom: 7px;
     }
     .field i { color: var(--terra); font-style: normal; }
     .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .field select, .field textarea {
@@ -610,7 +633,7 @@
     .step-dot.is-active { background: var(--matcha); color: var(--ink); border-color: var(--matcha); }
 
     /* Size tiles */
-    .field-label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+    .field-label { display: block; font-size: 12px; letter-spacing: 0.01em; color: var(--grey); margin-bottom: 8px; }
     .field-label i { color: var(--terra); font-style: normal; }
     .size-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .size-tile {
@@ -642,7 +665,7 @@
       padding: 18px 20px; margin-bottom: 14px;
     }
     .copy-label {
-      display: block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      display: block; font-size: 12px; letter-spacing: 0.01em;
       color: var(--matcha-dk); margin-bottom: 10px;
     }
     .copy-row { display: flex; gap: 10px; align-items: stretch; }
@@ -882,19 +905,19 @@
     <h2>Vom Entwurf zur fertigen Linie.</h2>
     <div class="process-steps">
       <div class="step">
-        <div class="step-num">i</div>
+        <div class="step-num">01</div>
         <h3>Anfrage &amp; Idee</h3>
-        <p>Schreib mir eine E-Mail mit deiner Idee, dem Körperbereich und der gewünschten Größe. Referenzbilder sind willkommen, aber kein Muss.</p>
+        <p>Füll das Anfrageformular aus: Motiv, Körperstelle und ungefähre Größe. Kleine Tattoos kannst du direkt im Kalender buchen, größere plane ich individuell mit dir.</p>
       </div>
       <div class="step">
-        <div class="step-num">ii</div>
+        <div class="step-num">02</div>
         <h3>Design &amp; Absprache</h3>
-        <p>Ich entwerfe ein individuelles Motiv für dich. Wir besprechen das Design, nehmen Anpassungen vor und legen gemeinsam den Termin fest.</p>
+        <p>Ich melde mich innerhalb weniger Tage und entwerfe ein individuelles Motiv. Wir besprechen Design, Größe und Preis und legen den Termin fest.</p>
       </div>
       <div class="step">
-        <div class="step-num">iii</div>
+        <div class="step-num">03</div>
         <h3>Session &amp; Pflege</h3>
-        <p>Am Tag des Termins bei Atelier Kunstbrücke. Nach dem Stechen bekommst du genaue Pflegehinweise für ein schönes Heilergebnis.</p>
+        <p>Wir tätowieren im Atelier Kunstbrücke in Hamburg-Altona. Danach bekommst du genaue Pflegehinweise für ein sauberes Heilergebnis.</p>
       </div>
     </div>
   </section>
@@ -926,7 +949,7 @@
 
     <div class="price-notes">
       <p>Den genauen Preis nenne ich dir transparent vor dem Termin, sobald Motiv, Größe und Körperstelle besprochen sind. Deine Anfrage ist und bleibt unverbindlich.</p>
-      <p>Für feste Termine vereinbaren wir eine kleine Anzahlung. Sie sichert deinen Termin und wird später mit dem Gesamtpreis verrechnet.</p>
+      <p>Für feste Termine ist keine Anzahlung nötig. Bezahlt wird erst nach dem Termin im Studio.</p>
     </div>
   </section>
 
@@ -938,10 +961,37 @@
     </div>
     <div class="booking-info">
       <div class="info-row"><span class="info-label">Studio</span><span class="info-value">Atelier Kunstbrücke</span></div>
-      <div class="info-row"><span class="info-label">Adresse</span><a class="info-value info-link" href="https://www.google.com/maps/search/?api=1&query=Billrothstra%C3%9Fe+67+Hamburg" target="_blank" rel="noopener">Billrothstraße 67, Hamburg ↗</a></div>
+      <div class="info-row"><span class="info-label">Adresse</span><a class="info-value info-link" href="https://www.google.com/maps/search/?api=1&query=Billrothstra%C3%9Fe+67+Hamburg" target="_blank" rel="noopener">Billrothstraße 67, Hamburg</a></div>
       <div class="info-row"><span class="info-label">Stil</span><span class="info-value">Fineline &amp; Small</span></div>
-      <div class="info-row"><span class="info-label">Instagram</span><span class="info-value">@anoui.tattoo</span></div>
+      <div class="info-row"><span class="info-label">Instagram</span><a class="info-value info-link" href="https://instagram.com/anoui.tattoo" target="_blank" rel="noopener">@anoui.tattoo</a></div>
       <div class="info-row"><span class="info-label">Status</span><span class="info-value status">Bookings offen</span></div>
+
+      <div class="map-block">
+        <a class="map-preview" href="https://www.google.com/maps/search/?api=1&query=Billrothstra%C3%9Fe+67+22767+Hamburg" target="_blank" rel="noopener" aria-label="Route zum Atelier Kunstbrücke in Google Maps öffnen">
+          <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <rect width="400" height="150" fill="#efe0d8"/>
+            <path d="M0 108 H400" stroke="#e0cdc4" stroke-width="13" fill="none"/>
+            <path d="M0 42 H400" stroke="#e6d5cd" stroke-width="8" fill="none"/>
+            <path d="M96 0 V150" stroke="#e0cdc4" stroke-width="11" fill="none"/>
+            <path d="M286 0 V150" stroke="#e6d5cd" stroke-width="7" fill="none"/>
+            <path d="M0 132 L400 96" stroke="#e6d5cd" stroke-width="5" fill="none"/>
+            <rect x="118" y="54" width="52" height="34" fill="#e7d4cc"/>
+            <rect x="186" y="52" width="40" height="38" fill="#e7d4cc"/>
+            <rect x="242" y="58" width="34" height="30" fill="#e7d4cc"/>
+            <rect x="118" y="116" width="46" height="24" fill="#e7d4cc"/>
+            <rect x="300" y="52" width="46" height="36" fill="#e7d4cc"/>
+            <circle cx="200" cy="72" r="22" fill="#d1adcc" opacity="0.45"/>
+            <path d="M200 52 C190 52 182 60 182 70 C182 82 200 98 200 98 C200 98 218 82 218 70 C218 60 210 52 200 52 Z" fill="#5f2c3e"/>
+            <circle cx="200" cy="70" r="6.5" fill="#f7ebe4"/>
+          </svg>
+          <span class="map-label">Atelier Kunstbrücke · Billrothstraße 67, Hamburg-Altona</span>
+        </a>
+        <div class="map-apps">
+          <span>Route öffnen in</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Billrothstra%C3%9Fe+67+22767+Hamburg" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://maps.apple.com/?q=Billrothstra%C3%9Fe+67,+22767+Hamburg" target="_blank" rel="noopener">Apple Karten</a>
+        </div>
+      </div>
     </div>
   </section>
 
